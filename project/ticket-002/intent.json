@@ -1,0 +1,118 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-002",
+  "summary": "Validate provider and portal sign-in evidence with Policy DSL, Docs, Logs and Report",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-002/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "models/**",
+    "operations/**",
+    "events/**",
+    "docs/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [
+    "ticket-001"
+  ],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "014c42bfc30f546daf8c8cd63f6942f9cd977000",
+    "targetBranch": "main",
+    "outcome": "Deliver an offline SSO evidence profile and incident playbook for independent adoption.",
+    "nonGoals": [
+      "No real accounts, secrets, DNS, product deployment or authority grants."
+    ],
+    "complexity": "L",
+    "estimatedMinutes": 50,
+    "budgets": {
+      "maxImplementationFiles": 15,
+      "maxAffectedComponents": 5,
+      "maxPublicInterfaceChanges": 3,
+      "maxRuntimeDependencies": 1
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Bind the issuer, portal, flow and redacted events to one versioned evidence profile. Protocol and grant ownership remain external.",
+      "components": [
+        {
+          "name": "contracts",
+          "paths": [
+            "models/**",
+            "events/**"
+          ]
+        },
+        {
+          "name": "verification",
+          "paths": [
+            "operations/**"
+          ]
+        },
+        {
+          "name": "documentation",
+          "paths": [
+            "docs/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "wellmanifest.sso/manifest/v1",
+        "wellmanifest.sso/policy/v1"
+      ],
+      "dataChanges": [
+        "Synthetic SSO observations, hash chain and report"
+      ],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Withdraw this optional profile. No product rollout or production data change."
+    },
+    "runtimeDependencies": [
+      "jsonschema==4.26.0"
+    ],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -B -m unittest discover -s operations"
+        ],
+        "evidence": "Positive and negative cases against Policy DSL."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -B operations/verify.py --help",
+          "./project/governance-check.sh --base 014c42bfc30f546daf8c8cd63f6942f9cd977000"
+        ],
+        "evidence": "Synthetic event and report checks and scoped adoption."
+      }
+    ]
+  },
+  "placement": {
+    "home": "wellmanifest",
+    "shape": "domain_pack",
+    "adopt": [
+      "wellmanifest/new-project",
+      "wellmanifest/worktrees",
+      "wellmanifest/docs",
+      "wellmanifest/logs",
+      "wellmanifest/policy-dsl",
+      "wellmanifest/report",
+      "wellmanifest/auth-lifecycle",
+      "wellmanifest/scope"
+    ]
+  }
+}

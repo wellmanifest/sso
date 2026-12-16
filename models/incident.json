@@ -1,0 +1,73 @@
+{
+  "schema": "wellmanifest.sso/manifest/v1",
+  "authority": "none",
+  "provider": {
+    "issuer": "https://identity.example.org",
+    "scope": "scope://example.org/demo/identity",
+    "registration": "approved",
+    "client": "demo-portal",
+    "redirect": "https://user.example.org/sso/callback",
+    "approvedScopes": [
+      "openid",
+      "email"
+    ]
+  },
+  "portal": {
+    "origin": "https://user.example.org",
+    "scope": "scope://example.org/demo/portal",
+    "client": "demo-portal",
+    "redirect": "https://user.example.org/sso/callback",
+    "requestedScopes": [
+      "openid"
+    ],
+    "codeFlow": true,
+    "pkce": "S256",
+    "hostOnly": true,
+    "secure": true,
+    "httpOnly": true,
+    "sameSite": "Lax"
+  },
+  "flow": {
+    "issuer": "https://identity.example.org",
+    "audience": "demo-portal",
+    "redirect": "https://user.example.org/sso/callback",
+    "stateMatched": false,
+    "nonceMatched": true,
+    "pkceVerified": false,
+    "browser": "copied",
+    "oneTime": true,
+    "handoffConfirmed": false,
+    "handoffFresh": false,
+    "signatureVerified": true,
+    "timeVerified": true,
+    "subjectBound": true,
+    "sessionRotated": false,
+    "result": "code_only"
+  },
+  "access": {
+    "identityGrantsActions": false,
+    "scope": "scope://example.org/demo/portal",
+    "externalGrantRequired": true
+  },
+  "safety": {
+    "warning": "unknown",
+    "incident": "open",
+    "ownerReview": false,
+    "revision": "a2121d055ea5b86a107713b4cc87b1ba2a8aaf9b26de69935c9f57cc2c9cc17b",
+    "checkedRevision": "a2121d055ea5b86a107713b4cc87b1ba2a8aaf9b26de69935c9f57cc2c9cc17b",
+    "formPostOnly": true,
+    "clientVisibleBeforeInput": false
+  },
+  "audit": {
+    "start": "sso_f4be501e699deb5d5323b0f7d0455096",
+    "issuer": "sso_f4be501e699deb5d5323b0f7d0455096",
+    "callback": "sso_f4be501e699deb5d5323b0f7d0455096",
+    "decision": "sso_f4be501e699deb5d5323b0f7d0455096",
+    "persistent": false,
+    "redacted": true,
+    "protectedChannel": true,
+    "idempotent": true,
+    "receipts": [],
+    "pending": 4
+  }
+}
