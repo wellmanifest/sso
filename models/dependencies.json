@@ -1,0 +1,55 @@
+{
+  "packs": {
+    "docs": {
+      "revision": "68b1dedf00b88649ad6fff9e309554d5ee5478d2",
+      "files": {
+        "docs/standard/policy.json": "76cbcea711557c2929bc7c1373bb81d0740128bb154bf22221e47526d2bb4351",
+        "docs/standard/check.py": "43cbccbcac040ba8e8050b1576fa8d8083ac251185483764ba4cd8fc38f90264",
+        "docs/standard/change_contract.py": "3269780542a03063fae860624e18c5f15d2d679ffbe56299acf333eabc30505e"
+      }
+    },
+    "scope": {
+      "revision": "02464909e6992714428cc0f2c40374d78a81bf8a",
+      "files": {
+        "standard/reference.py": "9b86741312c828dc3c1d92935b77bf2e6a862f050274a1455d93c859b9981d5b"
+      }
+    },
+    "auth-lifecycle": {
+      "revision": "0befb15800a8668520d8f61ee0ba2d5d6885aee9",
+      "files": {
+        "docs/FEDERATION.md": "37294dddf6d77ab63664cd5991bd8969a3b3cfc175f56f77ef295699be871834",
+        "schemas/identity-federation.schema.json": "fc788b173afce7c95d856f6fa1b09fac11465cd21ad1c11f3d439d82295a6051"
+      }
+    },
+    "policy-dsl": {
+      "revision": "0ffa41efd903d3e0fc3dbf4431f2771b34c1f70e",
+      "files": {
+        "tests/policy_dsl_check.py": "15439706ef54953ff90a20bbd2a89c9fef2e6ef9ec7a423025d9d597c78a848c"
+      }
+    },
+    "logs": {
+      "revision": "182034ff2f6bad30ff02083b2bcfc978134835dc",
+      "files": {
+        "contracts/logs.contract.v0.5.json": "72e16ac823359879e01722e1e3e7017f50524c8cdf54e8eaec9d8802bc804e36",
+        "standard/__init__.py": "2a5dbb9e8ad63328c00c536e294cbaf6c25648358640b1f40af3462d41de0529",
+        "standard/logs_adoption.py": "55cd39045ff63b488c2337481fe9ee540f74b2990e34bcf3e4db7666a1a02c4c",
+        "standard/logs_contract.py": "0c433f7e4d262e5f745d6442f731c60157023a44959a267d39bb72f13b6a86ec",
+        "standard/logs_events.py": "b8488a8fda80b4b605db173ab3d44b91d3324906e765f8a82026120281845976",
+        "standard/logs_primitives.py": "fe902ebdea3e0d07f667e09e28f40983676399b36ca82f9c187585e038e90d78",
+        "standard/logs_subvalidators.py": "54f22abbef5a8aaeea1a671c0ef24b8c9f7073430576471c67e21ef46aa02cae"
+      }
+    },
+    "report": {
+      "revision": "2b6268fcefba3d48a178c025d71b98397a4bd8d2",
+      "files": {
+        "models/report-manifest.schema.json": "fc9d225b5e8641f2428cc2d6d2b9c9be755323b65babb1fa34f043d33982bf34",
+        "operations/acceptance_conformance.py": "0c6a6fd7dc2d48535844fc40cd47a7f8e0aedb7a795f487949af7309b19bee2d",
+        "operations/conformance.py": "f867a42046340ecaecd5bb5ff7d968d9c407718a4c3a498ebeaafc35452f542a",
+        "operations/local_conformance.py": "968ad4bf825f0ad8d95f519a43c5a821b24393976786b673186811e57e9b4649",
+        "operations/report_io.py": "83c306bbabef8dfdf048b97a4681e7ccf9f83038933d5577442b9a96bac2efad"
+      }
+    }
+  },
+  "sso.policy": "bc9c19a021aca5ba4adaa75f93cd2191bd7dc3103be44bb664de5de10d1290e9",
+  "sso.schema.json": "53a630331bb005b7c9f04936363936d569df16e3df19eeaff016269c37fb1af9"
+}
