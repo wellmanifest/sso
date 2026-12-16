@@ -25,7 +25,7 @@
   "conflictsWith": [],
   "integrationTicket": null,
   "delivery": {
-    "acceptedBaseSha": "e989c75671cc84cc21785817914fde9d3c849d85",
+    "acceptedBaseSha": "f677e2755cb6cc72f9db617587dbbd419a3b0449",
     "targetBranch": "main",
     "outcome": "Bind the trusted Docs revision for the SSO portal profile.",
     "nonGoals": [
@@ -66,7 +66,7 @@
       {
         "criterion": "AC-01",
         "commands": [
-          "./project/governance-check.sh --base e989c75671cc84cc21785817914fde9d3c849d85"
+          "./project/governance-check.sh --base f677e2755cb6cc72f9db617587dbbd419a3b0449"
         ],
         "evidence": "Check the Docs adoption and ownership of the reader entry point."
       }
