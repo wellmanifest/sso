@@ -1,0 +1,89 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-003",
+  "summary": "Bind the Docs standard and explain SSO adoption",
+  "workstream": "governance",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-003/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".governance/docs.json",
+    "README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [
+    "ticket-001"
+  ],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "e989c75671cc84cc21785817914fde9d3c849d85",
+    "targetBranch": "main",
+    "outcome": "Bind the trusted Docs revision for the SSO portal profile.",
+    "nonGoals": [
+      "No DNS or production changes."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Use the upstream Docs placement contract and keep all SSO behavior in the dependent profile.",
+      "components": [
+        {
+          "name": "docs-adoption",
+          "paths": [
+            ".governance/docs.json",
+            "README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the documentation binding after independent review."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base e989c75671cc84cc21785817914fde9d3c849d85"
+        ],
+        "evidence": "Check the Docs adoption and ownership of the reader entry point."
+      }
+    ]
+  },
+  "placement": {
+    "home": "wellmanifest",
+    "shape": "domain_pack",
+    "adopt": [
+      "wellmanifest/new-project",
+      "wellmanifest/worktrees",
+      "wellmanifest/docs",
+      "wellmanifest/logs",
+      "wellmanifest/policy-dsl",
+      "wellmanifest/report",
+      "wellmanifest/auth-lifecycle",
+      "wellmanifest/scope"
+    ]
+  }
+}
