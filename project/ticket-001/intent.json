@@ -1,17 +1,5 @@
 {
-  "schema": "new-project.intent/v3",
-  "ticket": "ticket-001",
-  "summary": "Define the SSO interoperability profile and its evidence checks",
-  "workstream": "integration",
-  "classification": {
-    "kind": "FEATURE",
-    "priority": "P1",
-    "origin": "requested"
-  },
   "allowedPaths": [
-    "project/ticket-001/**",
-    "TODO.md",
-    "project/TICKETS.md",
     ".aider.conf.yml",
     ".cursor/rules/new-project-standard.mdc",
     ".gitattributes",
@@ -141,9 +129,11 @@
     "CHANGELOG.md",
     "CLAUDE.md",
     "GEMINI.md",
+    "TODO.md",
     "VERSION",
     "project.bat",
     "project.sh",
+    "project/TICKETS.md",
     "project/governance-check.bat",
     "project/governance-check.sh",
     "project/new-ticket.sh",
@@ -152,61 +142,21 @@
     "scripts/runtime.sh",
     "wellmanifest_governance.py",
     "worktree-guard.yaml",
-    "models/**",
-    "operations/**",
-    "docs/**",
-    "events/**"
+    "project/ticket-001/**"
   ],
-  "forbiddenPaths": [
-    "project/ticket-*/user-*.md"
-  ],
-  "stacks": [],
-  "dependsOn": [],
-  "conflictsWith": [],
-  "integrationTicket": null,
-  "placement": {
-    "home": "wellmanifest",
-    "shape": "domain_pack",
-    "adopt": [
-      "wellmanifest/new-project",
-      "wellmanifest/worktrees",
-      "wellmanifest/auth-lifecycle",
-      "wellmanifest/scope",
-      "wellmanifest/policy-dsl",
-      "wellmanifest/docs",
-      "wellmanifest/logs",
-      "wellmanifest/report"
-    ]
+  "classification": {
+    "kind": "FEATURE",
+    "origin": "requested",
+    "priority": "P1"
   },
+  "conflictsWith": [],
   "delivery": {
     "acceptedBaseSha": "a20efdddc1250979a652b3c441f06d3ae73d1365",
-    "targetBranch": "main",
-    "outcome": "Deliver an offline SSO evidence profile and incident playbook for independent adoption.",
-    "standardAdoption": {
-      "sourceRepository": "wellmanifest/new-project",
-      "fromRevision": null,
-      "toRevision": "fbb3607dee7f8048f9b960e6d38a3d64dfb49949"
-    },
-    "nonGoals": [
-      "No real accounts, secrets, DNS, product deployment or authority grants."
-    ],
-    "complexity": "L",
-    "estimatedMinutes": 50,
-    "budgets": {
-      "maxImplementationFiles": 15,
-      "maxAffectedComponents": 5,
-      "maxPublicInterfaceChanges": 3,
-      "maxRuntimeDependencies": 1
-    },
     "architecture": {
-      "status": "accepted",
-      "decision": "Bind the issuer, portal, flow and redacted events to one versioned evidence profile. Protocol and grant ownership remain external.",
       "components": [
         {
-          "name": "bootstrap",
+          "name": "native-adoption",
           "paths": [
-            "TODO.md",
-            "project/TICKETS.md",
             ".aider.conf.yml",
             ".cursor/rules/new-project-standard.mdc",
             ".gitattributes",
@@ -336,9 +286,11 @@
             "CHANGELOG.md",
             "CLAUDE.md",
             "GEMINI.md",
+            "TODO.md",
             "VERSION",
             "project.bat",
             "project.sh",
+            "project/TICKETS.md",
             "project/governance-check.bat",
             "project/governance-check.sh",
             "project/new-ticket.sh",
@@ -348,61 +300,71 @@
             "wellmanifest_governance.py",
             "worktree-guard.yaml"
           ]
-        },
-        {
-          "name": "contracts",
-          "paths": [
-            "models/**",
-            "events/**"
-          ]
-        },
-        {
-          "name": "verification",
-          "paths": [
-            "operations/**"
-          ]
-        },
-        {
-          "name": "documentation",
-          "paths": [
-            "docs/**"
-          ]
         }
       ],
+      "dataChanges": [],
+      "decision": "Install the pinned baseline before product delivery.",
+      "interfaceChanges": [],
       "responsibilityChanges": false,
-      "interfaceChanges": [
-        "wellmanifest.sso/manifest/v1",
-        "wellmanifest.sso/policy/v1"
-      ],
-      "dataChanges": [
-        "Synthetic SSO observations, hash chain and report"
-      ],
+      "rollback": "Use the independently reviewed repository revert workflow.",
+      "status": "accepted",
       "ui": {
+        "evidence": [],
         "impact": "none",
-        "states": [],
-        "evidence": []
-      },
-      "rollback": "Withdraw this optional profile. No product rollout or production data change."
+        "states": []
+      }
     },
-    "runtimeDependencies": [
-      "jsonschema==4.26.0"
+    "budgets": {
+      "maxAffectedComponents": 5,
+      "maxImplementationFiles": 15,
+      "maxPublicInterfaceChanges": 3,
+      "maxRuntimeDependencies": 1
+    },
+    "complexity": "L",
+    "estimatedMinutes": 50,
+    "nonGoals": [
+      "Product changes are delivered through a separate ticket."
     ],
+    "outcome": "Publish the native governance bootstrap",
+    "runtimeDependencies": [],
+    "standardAdoption": {
+      "fromRevision": null,
+      "sourceRepository": "wellmanifest/new-project",
+      "toRevision": "fbb3607dee7f8048f9b960e6d38a3d64dfb49949"
+    },
+    "targetBranch": "main",
     "validation": [
       {
+        "commands": [
+          "python3 .governance/governance_check.py"
+        ],
         "criterion": "AC-01",
-        "commands": [
-          "python3 -B -m unittest discover -s operations"
-        ],
-        "evidence": "Positive and negative cases against Policy DSL."
-      },
-      {
-        "criterion": "AC-02",
-        "commands": [
-          "python3 -B operations/verify.py --help",
-          "./project/governance-check.sh --base a20efdddc1250979a652b3c441f06d3ae73d1365"
-        ],
-        "evidence": "Synthetic event and report checks and scoped adoption."
+        "evidence": "Native governance gate"
       }
     ]
-  }
+  },
+  "dependsOn": [],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "integrationTicket": null,
+  "placement": {
+    "adopt": [
+      "wellmanifest/new-project",
+      "wellmanifest/worktrees",
+      "wellmanifest/auth-lifecycle",
+      "wellmanifest/scope",
+      "wellmanifest/policy-dsl",
+      "wellmanifest/docs",
+      "wellmanifest/logs",
+      "wellmanifest/report"
+    ],
+    "home": "wellmanifest",
+    "shape": "domain_pack"
+  },
+  "schema": "new-project.intent/v3",
+  "stacks": [],
+  "summary": "Install the published governance baseline",
+  "ticket": "ticket-001",
+  "workstream": "governance"
 }

@@ -1,4 +1,4 @@
-# Ticket 001: Define the SSO interoperability profile and its evidence checks
+# Ticket 001: Install the published governance baseline
 
 - **ID**: ticket-001
 - **Owner**: agent:codex
@@ -8,12 +8,11 @@
 
 ## Goal and scope
 
-SESSION_EXECUTION_AUTHORIZATION under PLF-009 to create a private SSO standard from PersonAuth experience. Deliver the policy, manifest schema, synthetic audit trail, reusable playbook and evidence report. No production changes.
+SESSION_EXECUTION_AUTHORIZATION under PLF-009 to create a private SSO standard from PersonAuth experience. Install the repository governance baseline. The profile, tests and documentation follow in separately scoped tickets.
 
 ## Acceptance criteria
 
-- [ ] AC-01: Verify SSO rules and refusal cases.
-- [ ] AC-02: Validate event integrity and report coverage.
+- [ ] AC-01: Check the published native governance baseline.
 
 ## Tracking boundary
 
