@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-007",
+  "summary": "Close outputSchema contracts for all four sso DockURI v1 operations",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-007/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "f924a1cefa1a2f8c18e2a2896b1217ed332234d3",
+    "targetBranch": "main",
+    "outcome": "Close all three bare-object outputSchema contracts (sso_rules, sso_evaluate, sso_load) in operations/dockuri.json with Draft 2020-12 definitions matching operations/sso.py, and validate all four live outputs plus negative cases in operations/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Do not modify operations/sso.py or models policy locks",
+      "No runtime dependency additions"
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep catalog-only non-authoritative DockURI manifest metadata aligned with operations/sso.py return shapes using Draft 2020-12 validation.",
+      "components": [
+        {
+          "name": "sso-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket branch commit or close the pull request before merge."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check --no-cache operations/test_dockuri_manifest.py",
+          "PYTHONPATH=operations python3 -B -m unittest discover -s operations -p '*test*.py' -v"
+        ],
+        "evidence": "project/ticket-007/README.md"
+      }
+    ]
+  }
+}
