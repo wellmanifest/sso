@@ -1,0 +1,89 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-sso",
+  "repository": "https://github.com/wellmanifest/sso",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "sso_rules",
+      "name": "sso_rules",
+      "uri": "proc://wellmanifest-sso/policy/rules/v1",
+      "desc": "Load and validate the pinned SSO Policy DSL v1 rule profile without side effects.",
+      "effects": ["read"],
+      "runtimeRef": "operations/sso.py:rules",
+      "tags": ["sso", "policy", "rules"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "sso_bound",
+      "name": "sso_bound",
+      "uri": "proc://wellmanifest-sso/origin/bound/v1",
+      "desc": "Check whether an HTTPS origin is bound to the domain of the declared scope URI.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/sso.py:bound",
+      "tags": ["sso", "origin", "scope"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["origin", "scope"],
+        "properties": {
+          "origin": {"type": "string"},
+          "scope": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "boolean"
+      }
+    },
+    {
+      "id": "sso_evaluate",
+      "name": "sso_evaluate",
+      "uri": "proc://wellmanifest-sso/declaration/evaluate/v1",
+      "desc": "Assess a bounded SSO sign-in declaration against the pinned schema and Policy DSL rules.",
+      "effects": ["pure"],
+      "runtimeRef": "operations/sso.py:evaluate",
+      "tags": ["sso", "declaration", "evaluate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "policy"],
+        "properties": {
+          "item": {"type": "object"},
+          "policy": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "sso_load",
+      "name": "sso_load",
+      "uri": "proc://wellmanifest-sso/document/load/v1",
+      "desc": "Load a bounded (<= 64 KiB) UTF-8 JSON document with duplicate-key rejection.",
+      "effects": ["read"],
+      "runtimeRef": "operations/sso.py:load",
+      "tags": ["sso", "read", "json"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
