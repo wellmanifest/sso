@@ -20,7 +20,12 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     {
@@ -62,7 +67,17 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["decision", "blockers", "authority"],
+        "properties": {
+          "decision": {"type": "string", "enum": ["REVIEW", "BLOCKED"]},
+          "blockers": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1}
+          },
+          "authority": {"type": "string", "const": "none"}
+        }
       }
     },
     {
@@ -82,7 +97,10 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": {
+          "type": ["string", "number", "boolean", "null", "object", "array"]
+        }
       }
     }
   ]
